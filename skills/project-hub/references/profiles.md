@@ -32,7 +32,7 @@ sections: { frontend|backend|database|firmware|app|ui|code: {
 } }
 structure: ["Assets/ | art and prefabs", "Assets/Scripts/ | game code"]   // whole project tree (Structure page)
 hardware: { ..., tree: ["hardware/schematic.pdf | planned"] }             // hardware project structure
-assets: [{ name, type, path, source, license, status, note }]             // type groups the cards: image, model, audio, font, ...
+assets: [{ name, type, path, source, license, status, note, thumb }]      // type groups the cards: image, model, audio, font, ...; thumb (optional) is a small image shown on the card, as a data: URI so the single-file hub shows it (about 360 px wide, JPEG, under 40 KB)
 libs: [{ name, version, purpose, license, url }]                          // a library without license is flagged
 quality: { tests: [{ area, type, status }], checklist: [{ t, done }], envs: [{ name, url, status, note }] }
 agent: { roles: [{ role, does }], log: [{ date, task, skills: [], tokens }], usedSkills: [...] }

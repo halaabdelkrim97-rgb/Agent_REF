@@ -3,6 +3,11 @@
 Versions follow `vMAJOR.MINOR.PATCH`. Every commit on `main` starts with the version it belongs to, for example `v1.2.0: summary`.
 Git tags cannot be pushed from the environment these updates were made in, so the commit prefix and this file are the version record.
 
+## v3.5.0 (Pictures on asset cards)
+
+- Hub Assets page: an asset can carry `thumb`, a small image shown on its card (a `data:` URI, about 360 px wide, JPEG, under 40 KB, so the single-file hub shows it with no extra files). Assets without `thumb` look the same as before. Documented in `references/profiles.md`.
+- Tested: Playwright on the real Smart Trash Bin hub (five picture cards render, no console errors). Not tested: PNG or SVG thumbs, very large thumbs, the print view.
+
 ## v3.4.0 (prompt-engineer skill)
 
 - New skill `prompt-engineer`, adapted from `prompt-engineer` in sickn33/agentic-awesome-skills (MIT; installed upstream with `npx mdskills install sickn33/prompt-engineer`). It turns a rough request into a ready-to-use prompt and picks a framework (RTF, RISEN, RODES, Chain of Thought, RACE, RISE, STAR, SOAP, CLEAR, GROW, Chain of Density).
