@@ -4,7 +4,7 @@
 
 Forge helps an AI assistant understand a project, work within its existing stack, document decisions, and report what it checked. This repository contains the agent instructions, 40 skills, templates, and Claude Code commands.
 
-**Current version:** 3.5.0 · [Changelog](CHANGELOG.md) · [Documentation guide](templates/DOCUMENTATION.md) · [Skills](skills/)
+**Current version:** 3.6.0 · [Changelog](CHANGELOG.md) · [Documentation guide](templates/DOCUMENTATION.md) · [Skills](skills/)
 
 ---
 

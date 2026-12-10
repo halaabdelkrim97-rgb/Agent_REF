@@ -9,7 +9,7 @@ Every hub has the same common tabs. The middle tabs depend on the project catego
 
 | Category (`profile.type`) | Category tabs, in order | What each tab holds |
 | --- | --- | --- |
-| `mechatronics` (devices, machines, electronics) | Firmware · Hardware · App (only with `apps` or software) · Assets (only with assets or libraries) · Identity (only with a palette) | Firmware: details, stack, modules (`items`), state diagram, firmware structure tree, firmware tasks. Hardware: system drawing or block schematic, power budget, one parts list per stage or kit, pin map, hardware structure, hardware tasks. App: web app, mobile app or HMI screens and their tasks |
+| `mechatronics` (devices, machines, electronics) | Firmware · Hardware · App (only with `apps` or software) · Assets (only with assets or libraries) · Identity (only with a palette) | Firmware: in the simple software style (`references/software-style.md`): details, block diagram, state machine, FreeRTOS tasks, files and functions, firmware tasks. Hardware: system drawing or block schematic, power budget, one parts list per stage or kit, pin map, hardware structure, hardware tasks. App: web app, mobile app or HMI screens and their tasks |
 | `web` (web apps and sites) | Frontend · Backend · Database · Design | Frontend: pages and components, stack, structure. Backend: services, API endpoints, structure. Database: tables and fields. Design: palette, fonts, tone, references, assets, libraries |
 | `game` | UI · Code · Structure · Assets | UI: screens and HUD. Code: game systems and scripts (for example Unity). Structure: the whole project tree. Assets: assets by type, libraries, licenses, art style |
 | none of these (`""`) | Hardware and Software (only when the data has them) · Identity · Assets | Tabs are picked from the data |
@@ -20,6 +20,7 @@ Rules:
 - Tasks appear on their category tab through `track`; diagrams through `tab` or `kind`.
 - Change the tabs only by the user's request for that project (`ui.tabs`), and record why in the context file.
 - Copy `templates/index.html` and `templates/report.html` unchanged; the look (dark and light, cards, colors) is the same in every category.
+- Every software tab (Firmware, Backend, Frontend, Code, App) uses the simple software style in `references/software-style.md`, in every project: block diagram, state machine, runtime tasks and a dash-style tree of files and functions, with very little text.
 - Desktop first. Check the page at desktop width; the narrow view only has to stay readable, not polished.
 
 ## Dashboard

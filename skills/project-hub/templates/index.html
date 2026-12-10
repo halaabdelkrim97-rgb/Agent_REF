@@ -76,7 +76,11 @@ a{color:var(--pt)}
 .dg-l{fill:var(--text);font-size:10.5px}.dg-lb{fill:var(--card);stroke:var(--line)}
 .dglegend{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 0;font-size:.85rem;color:var(--muted)}
 .dglegend i{display:inline-block;width:26px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
-details.alt{margin-top:8px}details.alt summary{cursor:pointer;color:var(--pt);font-weight:600}
+details.alt{margin-top:8px}
+.gdw svg{display:block;width:100%;height:auto}
+.ctree{font:13.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;background:var(--card2);border-radius:12px;padding:14px 16px;margin:0}
+.ctree .cd{font-weight:700}.ctree .cf{color:var(--sig)}.ctree .cfn{color:var(--pt)}.ctree .cdash,.ctree .cnote{color:var(--muted)}
+.ckey{display:flex;flex-wrap:wrap;gap:16px;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;margin:0 0 10px}.ckey .cf{color:var(--sig)}.ckey .cfn{color:var(--pt)}details.alt summary{cursor:pointer;color:var(--pt);font-weight:600}
 .layers{display:grid;gap:8px}.layer{display:flex;gap:14px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:10px 14px;background:var(--bg)}
 .lname{min-width:190px;display:grid}.litems{display:flex;gap:8px;flex-wrap:wrap}.lit{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:.9rem}
 .bar.warn>i{background:var(--warn)}.bar.bad>i{background:var(--bad)}
@@ -267,7 +271,7 @@ details.card>summary::after{content:"+";font-weight:800;color:var(--muted)}detai
 <script src="hub-data.js"></script>
 <script>
 /*SKILLS:BEGIN*/
-const FORGE = {"version": "v3.5.0", "groups": [
+const FORGE = {"version": "v3.6.0", "groups": [
 {"g": "Planning and delivery", "skills": [["brainstorming", "Clarify materially ambiguous requirements and explore design choices when requested or needed."], ["writing-plans", "Plan complex or dependent work from defined requirements with scope, affected files, acceptance criteria and validation."], ["client-delivery", "Freelance client project flow - discovery brief, scope and acceptance criteria, milestones, change requests, final chec…"], ["git-workflow", "Git habits for clean history - branches, small commits, version-prefixed messages, safe pushes, pull requests, changelo…"]]},
 {"g": "Engineering", "skills": [["backend-architect", "Backend and API architecture: REST, GraphQL and gRPC design, service boundaries, event-driven patterns, resilience and…"], ["frontend-developer", "Frontend component, responsive layout, client-side state, performance and accessibility guidance."], ["coding-standards", "Coding standards and best practices for JavaScript, plus TypeScript, React and Node.js where the project already uses t…"], ["debugging", "Root-cause debugging procedure - reproduce, isolate, form ranked hypotheses, gather evidence, apply the smallest fix an…"], ["i18n-forms", "Multilingual pages and reliable web forms: lang and RTL, text files, Intl formatting, language switcher, labels, valida…"]]},
 {"g": "Design and interface", "skills": [["art-direction", "Art direction and rendered visual critique for websites, web apps, animation, artistic simulations, games and cinematic…"], ["ui-ux-pro-max", "Comprehensive design guide for web and mobile applications."], ["baseline-ui", "Quickly deslop UI code by fixing spacing, hierarchy, typography, and small layout issues."], ["ui-components-21st", "Use 21st.dev (Magic MCP and 21st-dev CLI) to find or generate UI components from a prompt."], ["accessibility", "WCAG 2.2 AA accessibility checks and fixes for web pages and interactive tools - keyboard, focus, names, contrast, form…"], ["art-svg-canvas", "Illustrations, icons, patterns, generative art, backgrounds and simple image assets in plain SVG, CSS and Canvas, with…"], ["canvas-design", "Creates original static visual art (poster, cover, art piece) as a single .png or .pdf, guided by a short written desig…"], ["nano-banana", "Generates and edits raster images (hero art, mockups, icons, textures, product shots) with Google's Nano Banana image m…"], ["data-and-charts", "Charts, KPIs and small dashboards for client sites in plain SVG or Canvas - chart choice, scales, labels, accessible co…"]]},
@@ -418,7 +422,7 @@ function dashAttention() {
 }
 const QS = {
   Plan: () => `${phases.length} phases · ${totalH} h`, WorkPlan: () => `${tasks.length} tasks · ${leftH} h left`,
-  Hardware: () => `${arr(HW.bom).length} parts · ${arr(HW.pins).length} pins`, Firmware: () => `${arr((S.firmware || {}).items).length} modules`,
+  Hardware: () => `${arr(HW.bom).length} parts · ${arr(HW.pins).length} pins`, Firmware: () => { const f = S.firmware || {}, n = arr(f.items).length; return n ? `${n} modules` : `${arr(f.code).filter(l => /\.\w+\s*(\||$)/.test(String(l).replace(/^[\s-]*/, ""))).length} files`; },
   Software: () => `${arr(SW.modules).length} modules`, Business: () => `${arr(B.milestones).length} milestones`,
   Docs: () => `${docs.length} documents · ${docs.filter(d => d.status === "approved").length} approved`, Quality: () => `${arr(Q.tests).length} tests · ${arr(Q.checklist).filter(c => c.done).length} of ${arr(Q.checklist).length} checked`,
   Agent: () => `${arr(A.usedSkills).length} skills used`, Gaps: () => `${openCount()} open · ${gaps.length - openCount()} decided`
@@ -513,7 +517,7 @@ const homeTab = t => { const k = String(t.key || "").toLowerCase(); return [KEYT
 const trackCards = part => { const ts = tracks.filter(t => homeTab(t) === part); return ts.length ? `<div class="grid">${ts.map(trackCard).join("")}</div>` : ""; };
 
 /* ---------- diagrams (drawn from data: nodes, edges, pins) ---------- */
-const KIND_TAB = { database: "Database", system: "Project", schematic: "Hardware", hardware: "Hardware", wiring: "Hardware", software: "Software", dataflow: "Software", state: "Software" };
+const KIND_TAB = { database: "Database", system: "Project", schematic: "Hardware", hardware: "Hardware", wiring: "Hardware", software: "Software", dataflow: "Software", state: "Software", blocks: "Software", states: "Software" };
 const homeOf = d => d.tab || KIND_TAB[d.kind] || "Software";
 const KCOL = { data: "var(--pt)", power: "var(--bad-t)", signal: "var(--sig)", control: "var(--muted)" };
 const LCOL = ["var(--fill)", "var(--accent)", "var(--ok)", "var(--warn)", "var(--bad)", "var(--muted)"];
@@ -547,7 +551,44 @@ function layoutDiagram(d) {
   return { nodes, E, idx, cols, L, NW, GX, PADX, TOP, skip, H, ROW, zones, W: PADX * 2 + L * NW + (L - 1) * GX };
 }
 const TONE = { ok: "var(--ok-t)", bad: "var(--bad-t)", warn: "var(--warn-t)" };
+/* ---------- drawn software diagrams on a grid: kind "blocks" (block diagram) or "states" (state machine) ----------
+   nodes: [{ id, label, sub, col, row, w, tone }]  tone: task | warn | hw | store | cloud | plain
+   edges: [{ from, to, label, via: [[col, row], ...], dash }]  via points are grid positions (0.5 = cell centre)
+   labels: [{ col, row, text }]  small headings placed on the grid */
+const GTONE = { task: ["var(--primary)", "var(--primary)", "var(--on)"], warn: ["var(--accent)", "var(--accent)", "var(--on-accent)"], hw: ["var(--card2)", "var(--line)", "var(--text)"], store: ["var(--card)", "var(--line)", "var(--text)"], cloud: ["var(--card)", "var(--sig)", "var(--text)"], plain: ["var(--card2)", "var(--text)", "var(--text)"] };
+function renderGrid(d, uid) {
+  const CW = 200, CH = 104, BH = 58, TOP = 10, pill = d.kind === "states", nodes = arr(d.nodes).filter(n => n && n.id), idx = {};
+  nodes.forEach(n => { const w = Math.max(1, +n.w || 1); idx[n.id] = { ...n, x: (+n.col || 0) * CW + 24, y: TOP + (+n.row || 0) * CH + (CH - BH) / 2, w: w * CW - 48, h: BH }; });
+  if (!nodes.length) return "";
+  const cols = Math.max(+d.cols || 0, ...nodes.map(n => (+n.col || 0) + Math.max(1, +n.w || 1))), rows = Math.max(+d.rows || 0, ...nodes.map(n => (+n.row || 0) + 1));
+  const W = cols * CW, H = TOP + rows * CH + 6, cx = n => n.x + n.w / 2, cy = n => n.y + n.h / 2, gp = v => ({ x: (+v[0] || 0) * CW, y: TOP + (+v[1] || 0) * CH });
+  const cl = (v, lo, hi) => Math.min(hi, Math.max(lo, v)), port = (n, p) => Math.abs(p.x - cx(n)) * n.h > Math.abs(p.y - cy(n)) * n.w ? { x: p.x > cx(n) ? n.x + n.w : n.x, y: cl(p.y, n.y + 8, n.y + n.h - 8) } : { x: cl(p.x, n.x + 10, n.x + n.w - 10), y: p.y > cy(n) ? n.y + n.h : n.y };
+  const E = arr(d.edges).filter(e => e && idx[e.from] && idx[e.to] && e.from !== e.to);
+  const paths = E.map(e => {
+    const a = idx[e.from], b = idx[e.to], via = arr(e.via).map(gp);
+    let pts, off = 0;
+    if (via.length) pts = [port(a, via[0]), ...via, port(b, via[via.length - 1])];
+    else if (Math.abs(cy(a) - cy(b)) < 4 || Math.abs(cx(a) - cx(b)) < 4) {
+      const hor = Math.abs(cy(a) - cy(b)) < 4; off = E.some(o => o.from === e.to && o.to === e.from && !arr(o.via).length) ? (e.from < e.to ? -13 : 13) : 0;
+      const s = port(a, { x: cx(b), y: cy(b) }), t = port(b, { x: cx(a), y: cy(a) });
+      pts = hor ? [{ x: s.x, y: s.y + off }, { x: t.x, y: t.y + off }] : [{ x: s.x + off, y: s.y }, { x: t.x + off, y: t.y }];
+    } else { const s = { x: cx(b) > cx(a) ? a.x + a.w : a.x, y: cy(a) }, t = { x: cx(b), y: cy(b) > cy(a) ? b.y : b.y + b.h }; pts = [s, { x: t.x, y: s.y }, t]; }
+    let best = 0, bl = -1; for (let i = 0; i < pts.length - 1; i++) { const l = Math.abs(pts[i + 1].x - pts[i].x) + Math.abs(pts[i + 1].y - pts[i].y); if (l > bl) { bl = l; best = i; } }
+    const p = pts[best], q = pts[best + 1], mx = (p.x + q.x) / 2, my = (p.y + q.y) / 2, hor = Math.abs(q.y - p.y) < Math.abs(q.x - p.x);
+    const lab = !e.label ? "" : hor ? `<text x="${mx}" y="${off > 0 ? my + 17 : my - 7}" text-anchor="middle">${esc(e.label)}</text>` : `<text x="${off < 0 ? mx - 8 : mx + 8}" y="${my + 4}" text-anchor="${off < 0 ? "end" : "start"}">${esc(e.label)}</text>`;
+    return { line: `<polyline points="${pts.map(v => `${Math.round(v.x)},${Math.round(v.y)}`).join(" ")}" marker-end="url(#g-${uid})"${e.dash ? ' stroke-dasharray="6 5"' : ""}/>`, lab };
+  });
+  const box = n => { const [bg, st, ink] = GTONE[n.tone] || GTONE.hw, t = n.tone === "task" || n.tone === "warn", ly = n.sub ? cy(n) - 3 : cy(n) + 5;
+    return `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${pill ? n.h / 2 : 13}" style="fill:${bg};stroke:${st}" stroke-width="${n.tone === "cloud" ? 2 : 1.2}"/><text x="${cx(n)}" y="${ly}" text-anchor="middle" font-size="${t ? 16 : 14.5}" font-weight="700" style="fill:${ink}">${esc(n.label)}</text>${n.sub ? `<text x="${cx(n)}" y="${ly + 18}" text-anchor="middle" font-size="12" style="fill:${t ? ink : "var(--muted)"};opacity:${t ? .8 : 1}">${esc(n.sub)}</text>` : ""}`; };
+  const svg = `<svg viewBox="0 0 ${W} ${H}" style="min-width:${cols * 135}px" role="img" aria-label="${esc(d.title || "Diagram")}" font-family="Inter,system-ui,sans-serif"><defs><marker id="g-${uid}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--text)"/></marker></defs>
+    ${arr(d.labels).map(l => `<text x="${(+l.col || 0) * CW + 24}" y="${TOP + (+l.row || 0) * CH + 14}" font-size="13" style="fill:var(--muted)">${esc(l.text)}</text>`).join("")}
+    <g fill="none" stroke-width="1.8" style="stroke:var(--text)">${paths.map(x => x.line).join("")}</g>${nodes.map(n => box(idx[n.id])).join("")}
+    <g font-size="12.5" style="fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:4px">${paths.map(x => x.lab).join("")}</g></svg>`;
+  const alt = `<details class="alt"><summary>Text version of this diagram</summary><ul>${E.map(e => `<li>${esc(idx[e.from].label)} → ${esc(idx[e.to].label)}${e.label ? ": " + esc(e.label) : ""}</li>`).join("")}</ul></details>`;
+  return `<div class="dgw gdw" tabindex="0" role="group" aria-label="${esc(d.title || "Diagram")}, scrollable">${svg}</div>${alt}`;
+}
 function renderDiagram(d, uid) {
+  if (d.kind === "blocks" || d.kind === "states") return renderGrid(d, uid);
   const g = layoutDiagram(d), { nodes, E, idx, ROW } = g;
   /* wire kinds: the four built-in ones plus your own (d.kinds: [{ key, label, color, dash }]) */
   const KC = { ...KCOL }, KD = { control: true }, KL = {}; arr(d.kinds).forEach(k => { if (!k || !k.key) return; KC[k.key] = safeColor(k.color) || "var(--muted)"; KD[k.key] = !!k.dash; KL[k.key] = k.label || k.key; });
@@ -682,6 +723,10 @@ function treeHtml(lines) {
   return `<ul class="tree">${rec(root, 0)}</ul>`;
 }
 const treeCard = (lines, title) => arr(lines).length ? `<div class="card" style="margin-top:16px"><h2>${esc(title)}</h2>${treeHtml(lines)}<p class="muted">${arr(lines).length} entries. Not-built-yet files are marked "planned" in the note.</p></div>` : "";
+/* code tree in dash style: "- firmware/", "--- main/", "------- main.c | note", "---------- app_main() | note" */
+const codeCard = (lines, title) => { const L = arr(lines).slice(0, 400).map(l => { const [p, ...r] = String(l).split("|"), m = p.trimEnd().match(/^(\s*-*\s*)(.*)$/); return { dash: m[1], name: m[2].trim(), note: r.join("|").trim() }; }), pad = Math.min(56, Math.max(0, ...L.map(x => x.dash.length + x.name.length)) + 3);
+  return L.length ? `<div class="card" style="margin-top:16px"><h2>${esc(title)}</h2><div class="ckey"><span class="cd">folder/</span><span class="cf">file</span><span class="cfn">function()</span></div><pre class="ctree">${L.map(x => `<span class="cdash">${esc(x.dash)}</span><span class="${/\/$/.test(x.name) ? "cd" : /\)$/.test(x.name) ? "cfn" : "cf"}">${esc(x.name)}</span>${x.note ? `<span class="cnote">${" ".repeat(Math.max(2, pad - x.dash.length - x.name.length))}${esc(x.note)}</span>` : ""}`).join("\n")}</pre></div>` : ""; };
+const runtimeCard = (rows, title) => arr(rows).length ? `<div class="card" style="margin-top:16px"><h2>${esc(title)}</h2><div class="tw"><table><tr><th>Task</th><th>Priority</th><th>Stack</th><th>Job</th></tr>${arr(rows).map(x => `<tr><td class="m"><b>${esc(x.name)}</b></td><td>${esc(x.prio)}</td><td>${esc(x.stack)}</td><td>${esc(x.job)}</td></tr>`).join("")}</table></div></div>` : "";
 const SEC = {
   Frontend: ["frontend", "Frontend", "Pages and components"], Backend: ["backend", "Backend", "Services and modules"], Database: ["database", "Database", "Tables and collections"],
   Firmware: ["firmware", "Firmware", "Modules and drivers"], App: ["app", "App", "Screens and features"], UI: ["ui", "User interface", "Screens and widgets"], Code: ["code", "Game code", "Scripts and systems"]
@@ -690,7 +735,7 @@ function vSection(part) {
   const [key, title, itemsTitle] = SEC[part], s = S[key] || {}, items = arr(s.items), eps = arr(s.endpoints).length ? arr(s.endpoints) : part === "Backend" ? arr(SW.endpoints) : [], tbl = arr(s.tables).length ? arr(s.tables) : part === "Database" ? arr(SW.data) : [];
   const out = [trackCards(part),
     s.summary || arr(s.stack).length ? `<div class="card" style="margin-top:16px"><div class="row"><h2>${esc(title)} details</h2>${s.status ? badge(s.status) : ""}</div>${s.summary ? `<p>${esc(s.summary)}</p>` : ""}${arr(s.stack).length ? `<p>${chips(s.stack)}</p>` : ""}${s.owner ? `<p class="muted">Owner: ${esc(s.owner)}</p>` : ""}</div>` : "",
-    layersCard(s.layers), diagCards(part),
+    diagCards(part), runtimeCard(s.runtime, s.runtimeTitle || "Runtime tasks"), codeCard(s.code, title + " files and functions"), layersCard(s.layers),
     items.length ? `<div class="card" style="margin-top:16px"><h2>${esc(s.itemsTitle || itemsTitle)}</h2><div class="tw"><table><tr><th>Name</th><th>Role</th><th>Tech</th><th>Status</th></tr>${items.map(x => `<tr><td><b>${esc(x.name)}</b>${x.note ? `<div class="muted">${esc(x.note)}</div>` : ""}</td><td>${esc(x.role)}</td><td>${esc(x.tech)}</td><td>${x.status ? badge(x.status) : ""}</td></tr>`).join("")}</table></div></div>` : "",
     eps.length ? `<div class="card" style="margin-top:16px"><h2>API endpoints</h2><div class="tw"><table><tr><th>Method</th><th>Path</th><th>Purpose</th><th>Access</th></tr>${eps.map(x => `<tr><td class="m"><b>${esc(x.method)}</b></td><td class="m">${esc(x.path)}</td><td>${esc(x.purpose)}</td><td>${esc(x.auth)}</td></tr>`).join("")}</table></div></div>` : "",
     tbl.length ? `<div class="card" style="margin-top:16px"><h2>Data model</h2><div class="tw s"><table><tr><th>Entity</th><th>Fields</th><th>Note</th></tr>${tbl.map(x => `<tr><td><b>${esc(x.entity)}</b></td><td class="m">${esc(x.fields)}</td><td class="muted">${esc(x.note)}</td></tr>`).join("")}</table></div></div>` : "",

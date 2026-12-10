@@ -3,6 +3,13 @@
 Versions follow `vMAJOR.MINOR.PATCH`. Every commit on `main` starts with the version it belongs to, for example `v1.2.0: summary`.
 Git tags cannot be pushed from the environment these updates were made in, so the commit prefix and this file are the version record.
 
+## v3.6.0 (Simple software style for software tabs)
+
+- Hub template: two drawn diagram kinds on a grid, `blocks` (software block diagram) and `states` (state machine). Blocks sit in grid cells (`col`, `row`, `w`) with a `tone` (task, warn, hw, store, cloud, plain); arrows are straight, side by side for opposite pairs, elbows, or routed through `via` points; `labels` add small headings. A text version sits under each, like the other diagrams.
+- Hub template: software sections accept `runtime` (task, priority, stack, job; title in `runtimeTitle`) and `code`, a dash-style tree of files and functions (`- firmware/`, `--- main/`, `------- main.c`, `---------- app_main() | note`). Order on the tab: details, drawn diagrams, runtime tasks, files and functions, then the older layers, modules and tree when present. The dashboard Firmware tile counts files from `code` when there are no `items`.
+- New `skills/project-hub/references/software-style.md`: the style the user approved on a real project, for every software tab (Firmware, Backend, Frontend, Code, App) in every hub. Linked from the skill and `house-style.md`.
+- Tested: Playwright on the Smart Trash Bin hub, Firmware tab, dark and light, no console errors; labels checked against blocks. Not tested: the Backend, Frontend, Code and App tabs with this style, narrow screens, the print view.
+
 ## v3.5.0 (Pictures on asset cards)
 
 - Hub Assets page: an asset can carry `thumb`, a small image shown on its card (a `data:` URI, about 360 px wide, JPEG, under 40 KB, so the single-file hub shows it with no extra files). Assets without `thumb` look the same as before. Documented in `references/profiles.md`.
