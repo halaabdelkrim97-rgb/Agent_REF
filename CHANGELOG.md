@@ -3,6 +3,13 @@
 Versions follow `vMAJOR.MINOR.PATCH`. Every commit on `main` starts with the version it belongs to, for example `v1.2.0: summary`.
 Git tags cannot be pushed from the environment these updates were made in, so the commit prefix and this file are the version record.
 
+## v3.7.0 (ESP-IDF firmware: reuse before writing)
+
+- New rule, from the user: in ESP-IDF projects Forge never writes code that already exists. Order: 1. ESP-IDF itself (https://github.com/espressif/esp-idf: components and examples), used freely; 2. the esp32-course repo (https://github.com/Mair/esp32-course), only after the user approves each use; 3. new code only when neither has it. Reports list what was reused and from where.
+- Where: `agent/forge.md` section 5 and non-negotiable 10; the `cad-firmware` skill (new section "ESP-IDF projects: reuse before writing", description updated).
+- Note in the skill: esp32-course has no license file, so its code is treated as all rights reserved (reference freely, copy only with the user's explicit yes); many of its folders target ESP-IDF v4 and need porting.
+- Tested: `package_skills.py --check`, `sync_hub_skills.py`, release layout test. Not tested: the rule in a live firmware session.
+
 ## v3.6.0 (Simple software style for software tabs)
 
 - Hub template: two drawn diagram kinds on a grid, `blocks` (software block diagram) and `states` (state machine). Blocks sit in grid cells (`col`, `row`, `w`) with a `tone` (task, warn, hw, store, cloud, plain); arrows are straight, side by side for opposite pairs, elbows, or routed through `via` points; `labels` add small headings. A text version sits under each, like the other diagrams.

@@ -1,6 +1,6 @@
 ---
 name: cad-firmware
-description: Mechatronics help: parametric CAD and printable parts, Arduino/ESP32/STM32 C++ habits, pin maps, wiring and BOM docs, hardware safety checklist. Use for CAD notes, microcontroller code, sensors, actuators, wiring or enclosure design.
+description: Mechatronics help: parametric CAD and printable parts, Arduino/ESP32/STM32 C++ habits, ESP-IDF reuse order (ESP-IDF first, then esp32-course with approval), pin maps, wiring and BOM docs, hardware safety checklist. Use for CAD notes, microcontroller code, sensors, actuators, wiring or enclosure design.
 metadata:
   source: original (Agent_REF)
   date_added: '2026-10-12'
@@ -24,6 +24,14 @@ Ask for anything missing, one question at a time: board and chip, power source a
 - Check return values and sensor ranges. Define a safe state (outputs off, motor stopped) for startup, error and watchdog reset.
 - Log with levels over serial; remove or gate debug output for release.
 - Never hard-code Wi-Fi credentials, keys or tokens in committed files.
+
+## ESP-IDF projects: reuse before writing
+Never write code that already exists. Check these sources, in this order, before writing a driver, protocol or feature:
+1. **ESP-IDF** (https://github.com/espressif/esp-idf), the version the project uses: components (`esp_wifi`, `wifi_provisioning`, `esp_http_client`, `esp_https_ota`, `nvs_flash`, `esp_adc`, `esp_driver_i2c`, `esp_driver_gpio`, `esp_timer`, `json` and the rest) and `examples/`. If it is there, use it as it is. No approval needed: it is part of the toolchain.
+2. **esp32-course** (https://github.com/Mair/esp32-course): only when ESP-IDF has nothing for it, and **only after the user approves each use**. Ask with: what it is for, the folder you would take it from, and what would be copied or adapted. The repo has no license file, so treat it as all rights reserved: it is safe as a reference for how to do it, but copying its code into a client project needs the user's explicit yes (and ideally the author's permission). Many folders target older ESP-IDF versions (v4); port the code to the project's version.
+3. **Write it** only when neither has it. Say in the report which sources you checked.
+
+In every report, list what you reused and from where (component name, or example and folder path). Note in the code where adapted code came from.
 
 ## CAD and printable parts
 - Make parts parametric: named dimensions at the top (wall, clearance, screw size), derived values below.
